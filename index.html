@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf6ff">
+  <title>Project 24 · Birthday Edition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky-decor" aria-hidden="true"><span>♡</span><span>✦</span><span>⚽</span><span>♡</span><span>✦</span></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-ball">⚽</span> PROJECT <b>24</b></div>
+    <div class="topbar-right"><span>THE 29TH BIRTHDAY EDITION</span><button id="musicToggle" class="music-toggle" type="button" aria-label="Turn music on or off">♫ <span>Music</span></button></div>
+  </header>
+
+  <main>
+    <!-- SCENE 1: PASSWORD GATE -->
+    <section class="scene active" id="welcome">
+      <div class="scene-card welcome-card">
+        <div class="hero-art">
+          <img src="assets/messi-cartoon.png" alt="Cartoon football legend welcoming the birthday boy" class="messi-main">
+          <div class="floating-sticker sticker-one">GOAT MODE 🐐</div>
+          <div class="floating-sticker sticker-two">29 ✨</div>
+        </div>
+        <div class="speech-panel">
+          <p class="eyebrow">A SPECIAL INVITATION</p>
+          <h1>Hey bro! <span class="blue">Happy Birthday!</span></h1>
+          <p class="dialogue">Your girlfriend has invited me for your birthday celebration! Curious to know what she has made for you?</p>
+          <p class="dialogue strong">First, enter the secret password. 😉</p>
+          <form id="passwordForm" class="password-form">
+            <label class="sr-only" for="passwordInput">Secret password</label>
+            <input id="passwordInput" type="password" inputmode="numeric" maxlength="12" placeholder="Enter password..." autocomplete="off" required>
+            <button class="round-arrow" type="submit" aria-label="Unlock birthday surprise">➜</button>
+          </form>
+          <p id="passwordMessage" class="feedback" aria-live="polite"></p>
+          <p class="tiny-note">Psst... it's a number that's special to you two.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: BIRTHDAY WELCOME + CAKE -->
+    <section class="scene" id="cake">
+      <div class="scene-card centered">
+        <div class="messi-small-wrap"><img src="assets/messi-cartoon.png" alt="Cartoon Messi" class="messi-small"></div>
+        <div id="cakeIntro">
+          <p class="eyebrow">MISSION UNLOCKED</p>
+          <h2>Are you excited, birthday boy?</h2>
+          <p class="lead">Messi has personally arrived to celebrate your 29th! 🎉</p>
+          <button id="cakeYes" class="primary-btn">YES, LET'S CELEBRATE! 🎉</button>
+        </div>
+        <div id="cakeCelebration" class="hidden">
+        <p class="eyebrow">LET THE CELEBRATION BEGIN</p>
+        <h2>Make a birthday wish!</h2>
+        <div id="cakeArea" class="cake-area">
+          <div class="cake-glow"></div>
+          <div class="candle" id="candle" role="button" tabindex="0" aria-label="Blow out the candle"><span class="flame" id="flame"></span><span class="wick"></span></div>
+          <div class="cake-top"><span>29</span></div><div class="cake-middle"></div><div class="cake-bottom"></div>
+          <div class="cake-plate"></div>
+        </div>
+        <p id="cakeInstruction" class="lead">Make a wish... then tap the candle to blow it out! 🕯️</p>
+        <button id="cakeNext" class="primary-btn" disabled>Go next <span>→</span></button>
+        <p class="tiny-note">A little birthday magic, just for you.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: IPHONE GIFT -->
+    <section class="scene" id="gift">
+      <div class="scene-card centered">
+        <div class="messi-small-wrap"><img src="assets/messi-cartoon.png" alt="Cartoon Messi" class="messi-small"></div>
+        <p class="eyebrow">THE SURPRISE ROUND</p>
+        <h2>I've got a surprise for you!</h2>
+        <p class="lead">Your girlfriend has planned something special. Are you excited to check it out?</p>
+        <div class="choice-row">
+          <button class="primary-btn answer-yes" data-next="giftReveal">YES! 😍</button>
+          <button class="secondary-btn answer-no" data-no="giftNo">NO 🙄</button>
+        </div>
+        <p id="giftNo" class="feedback no-feedback" aria-live="polite"></p>
+        <div id="giftReveal" class="gift-reveal hidden">
+          <div class="phone-stage">
+            <div class="phone">
+              <div class="phone-island"></div><div class="phone-screen">
+                <div class="phone-time">9:41</div><div class="phone-wallpaper">♡</div><div class="phone-label">A little something for you</div>
+              </div>
+              <div class="phone-side"></div>
+            </div>
+            <span class="sparkle sparkle-a">✦</span><span class="sparkle sparkle-b">✧</span>
+          </div>
+          <p class="eyebrow">YOUR CHUMMA GIFT</p>
+          <h2 class="gift-title">iPhone 18 Pro Max</h2>
+          <p class="lead">Your girlfriend has got you an iPhone 18 Pro Max! 📱💙</p>
+          <p class="tiny-note">*A playful virtual gift reveal, wrapped with lots of love.*</p>
+          <button id="giftNext" class="primary-btn">Get your gift & move next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: MISS HER -->
+    <section class="scene" id="miss">
+      <div class="scene-card centered">
+        <div class="messi-small-wrap"><img src="assets/messi-cartoon.png" alt="Cartoon Messi" class="messi-small"></div>
+        <p class="eyebrow">ONE LAST QUESTION...</p>
+        <h2>Do you miss her?</h2>
+        <p class="lead">Think carefully, bro. This is a very important question. 👀</p>
+        <div class="choice-row">
+          <button class="primary-btn" id="missYes">YES, A LOT! ❤️</button>
+          <button class="secondary-btn" id="missNo">NO 😏</button>
+        </div>
+        <p id="missFeedback" class="feedback no-feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- SCENE 5: LOVE LETTER -->
+    <section class="scene" id="letter">
+      <div class="scene-card centered letter-scene">
+        <p class="eyebrow">MESSI'S JOB IS DONE</p>
+        <h2>A letter from your girl 💌</h2>
+        <p class="lead">There's something I've been wanting to tell you...</p>
+        <button id="openLetter" class="envelope-button" type="button" aria-label="Open your letter">
+          <span class="envelope-heart">♥</span><span class="envelope-text">OPEN ME</span>
+        </button>
+        <article id="letterPaper" class="letter-paper hidden">
+          <p class="letter-date">24 DECEMBER · FOR MY FAVOURITE PERSON</p>
+          <h3>Happy 29th birthday, love! ❤️</h3>
+          <p>Happy birthday to my favourite person. I wish I could be right there beside you today, stealing a bite of your cake, annoying you, and giving you the biggest hug.</p>
+          <p>Even though distance keeps us in different places, you are still part of my everyday thoughts. I hope this new year of your life brings you happiness, good health, exciting adventures and everything you've been wishing for.</p>
+          <p>Thank you for being you, for the little things, the laughs, and all the moments that make this relationship ours. I can't wait for the day when we don't have to say goodnight through a screen.</p>
+          <p class="letter-edit-note">P.S. Replace or personalise these paragraphs with your own words before publishing.</p>
+          <p class="signature">With all my love,<br><span>[Your name / nickname]</span></p>
+        </article>
+        <button id="letterNext" class="primary-btn hidden">One last surprise →</button>
+      </div>
+    </section>
+
+    <!-- SCENE 6: FINALE -->
+    <section class="scene" id="finale">
+      <div class="scene-card centered finale-card">
+        <p class="eyebrow">UNTIL WE MEET AGAIN</p>
+        <h2>Our next match is together. 💙</h2>
+        <div class="couple-art">
+          <div class="cartoon-person girl"><span class="hair">⌒</span><span class="face">☺</span><span class="body">♡</span></div>
+          <div class="heart-between">♥</div>
+          <div class="cartoon-person boy"><span class="hair">⌒</span><span class="face">☺</span><span class="body">10</span></div>
+        </div>
+        <p class="final-message">The distance may keep us in different places today, but there's one match I'm never going to miss — a lifetime of making memories with you.</p>
+        <p class="final-message">Until I can celebrate beside you, here's the biggest virtual hug. Happy 29th birthday, my favourite person. ❤️</p>
+        <div class="photo-placeholder" id="photoPlaceholder">
+          <span>📸</span><b>Add your favourite photo together</b>
+          <small>We'll personalise this with your pictures next.</small>
+        </div>
+        <button id="hugButton" class="primary-btn">Send your girlfriend a virtual hug 🤗</button>
+        <p id="hugMessage" class="feedback" aria-live="polite"></p>
+        <p class="tiny-note">MADE WITH LOVE · JUST FOR YOU</p>
+        <button id="restart" class="text-btn">Replay the birthday surprise ↻</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>PROJECT 24 <span>♡</span> MADE WITH LOVE</footer>
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
