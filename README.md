@@ -20,7 +20,7 @@ Open `index.html` in a browser. No build tools are required.
 - The Messi-inspired cartoon artwork is in `assets/messi-cartoon.png`.
 
 ## Music
-The website creates a gentle original ambient melody in the browser after the visitor's first interaction. It has a Music on/off control. This avoids requiring an external copyrighted song.
+The website plays a soft, cheerful Happy Birthday instrumental song in the background. The music includes a Music on/off control, allowing visitors to play or pause the song during the celebration. The audio file is stored locally in the assets folder.
 
 ## Important
 This is a playful digital gift website. The iPhone 18 Pro Max reveal is a virtual joke/surprise, not a real product delivery.
