@@ -1,4 +1,4 @@
-// PROJECT 24 · Birthday Edition
+// Happy B'day Vimal C Luke · Birthday Edition
 // Edit the birthday letter and personal details in index.html before sharing.
 
 const PASSWORD = "2406";
