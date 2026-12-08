@@ -114,48 +114,40 @@ document.getElementById("restart").addEventListener("click", () => {
   showScene("welcome");
 });
 
-// Original gentle ambient melody made with Web Audio API.
-// It starts only after the visitor interacts, because mobile browsers block autoplay.
-let audioContext = null, musicTimer = null, musicOn = false, noteIndex = 0;
+// Happy Birthday background music
 const musicButton = document.getElementById("musicToggle");
-const melody = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23];
-function playSoftNote(freq, startTime) {
-  if (!audioContext) return;
-  const osc = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-  const filter = audioContext.createBiquadFilter();
-  osc.type = "sine";
-  osc.frequency.value = freq;
-  filter.type = "lowpass";
-  filter.frequency.value = 900;
-  gain.gain.setValueAtTime(0.0001, startTime);
-  gain.gain.exponentialRampToValueAtTime(0.035, startTime + 0.18);
-  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 1.5);
-  osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
-  osc.start(startTime); osc.stop(startTime + 1.55);
-}
-function startMusic() {
+const bgMusic = document.getElementById("bgMusic");
+
+let musicOn = false;
+
+async function startMusic() {
   if (musicOn) return;
+
   try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) { musicButton.querySelector("span").textContent = "Unavailable"; return; }
-    audioContext = audioContext || new AudioCtx();
-    audioContext.resume();
+    await bgMusic.play();
+
     musicOn = true;
     musicButton.classList.add("playing");
     musicButton.querySelector("span").textContent = "Music on";
-    playSoftNote(melody[noteIndex++ % melody.length], audioContext.currentTime + .05);
-    musicTimer = setInterval(() => {
-      if (musicOn) playSoftNote(melody[noteIndex++ % melody.length], audioContext.currentTime + .03);
-    }, 850);
+
   } catch (error) {
-    musicButton.querySelector("span").textContent = "Unavailable";
+    musicButton.querySelector("span").textContent = "Tap to play";
   }
 }
+
 function stopMusic() {
+  bgMusic.pause();
+
   musicOn = false;
-  clearInterval(musicTimer);
   musicButton.classList.remove("playing");
   musicButton.querySelector("span").textContent = "Music";
 }
-musicButton.addEventListener("click", () => musicOn ? stopMusic() : startMusic());
+
+// Music on/off button
+musicButton.addEventListener("click", () => {
+  if (musicOn) {
+    stopMusic();
+  } else {
+    startMusic();
+  }
+});
