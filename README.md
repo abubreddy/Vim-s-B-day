@@ -1,4 +1,4 @@
-# Project 24 · Birthday Edition
+# Happy B'day Vimal C Luke · Birthday Edition
 
 A cute blue-and-white birthday website with a cartoon football host, password gate, candle interaction, virtual iPhone gift reveal, love letter and virtual hug.
 
