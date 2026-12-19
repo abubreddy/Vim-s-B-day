@@ -15,7 +15,7 @@ Open `index.html` in a browser. No build tools are required.
 
 ## Personalise before sharing
 - In `index.html`, replace the sample love-letter paragraphs and `[Your name / nickname]` with your own message.
-- The password is `2406`. To change it, edit `PASSWORD` near the top of `script.js`.
+- The password is `1812`. To change it, edit `PASSWORD` near the top of `script.js`.
 - Replace the photo placeholder in the finale with your own picture(s), if you want. Do not upload private photos unless you're comfortable with the repository being public.
 - The Messi-inspired cartoon artwork is in `assets/messi-cartoon.png`.
 
