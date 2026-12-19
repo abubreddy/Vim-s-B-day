@@ -1,7 +1,7 @@
 // Happy B'day Vimal C Luke · Birthday Edition
 // Edit the birthday letter and personal details in index.html before sharing.
 
-const PASSWORD = "2406";
+const PASSWORD = "1812";
 const scenes = [...document.querySelectorAll(".scene")];
 
 function showScene(id) {
